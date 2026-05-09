@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - GameSite{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1>Добро пожаловать в GameSite</h1>
+        <p>Лучшая программа/игра для ваших задач</p>
+        
+        {% if version %}
+        <div class="card" style="max-width: 600px; margin: 40px auto;">
+            <span class="version-badge">Последняя версия: {{ version.version_number }}</span>
+            <p>{{ version.description }}</p>
+            <p class="date">Дата выпуска: {{ version.release_date.strftime('%d.%m.%Y') }}</p>
+            <p class="file-size">Размер: {{ version.file_size }}</p>
+            <a href="{{ url_for('download_version', version_id=version.id) }}" class="btn" style="margin-top: 20px;">Скачать</a>
+        </div>
+        {% else %}
+        <a href="{{ url_for('versions_page') }}" class="btn">Посмотреть все версии</a>
+        {% endif %}
+        
+        <a href="{{ url_for('news_page') }}" class="btn btn-secondary" style="margin-left: 20px;">Читать новости</a>
+    </div>
+</section>
+
+<section class="container">
+    <h2 style="text-align: center; margin-bottom: 40px; font-size: 36px;">Последние новости</h2>
+    
+    {% if news %}
+    <div class="grid">
+        {% for item in news %}
+        <div class="card">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.content[:150] }}{% if item.content|length > 150 %}...{% endif %}</p>
+            <p class="date">{{ item.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+            <a href="{{ url_for('news_page') }}" class="btn btn-secondary btn-sm" style="margin-top: 15px;">Подробнее</a>
+        </div>
+        {% endfor %}
+    </div>
+    <div style="text-align: center;">
+        <a href="{{ url_for('news_page') }}" class="btn">Все новости</a>
+    </div>
+    {% else %}
+    <div class="card" style="text-align: center;">
+        <p>Новости пока отсутствуют</p>
+    </div>
+    {% endif %}
+</section>
+
+<section class="container" style="margin-top: 80px;">
+    <h2 style="text-align: center; margin-bottom: 40px; font-size: 36px;">О программе</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>🚀 Высокая скорость</h3>
+            <p>Оптимизированный код и современные технологии обеспечивают максимальную производительность.</p>
+        </div>
+        <div class="card">
+            <h3>🔒 Безопасность</h3>
+            <p>Ваши данные под надёжной защитой благодаря передовым методам шифрования.</p>
+        </div>
+        <div class="card">
+            <h3>💎 Удобство</h3>
+            <p>Интуитивно понятный интерфейс делает работу с программой простой и приятной.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Новости - GameSite{% endblock %}
+
+{% block content %}
+<section class="container" style="padding: 60px 20px;">
+    <h1 style="font-size: 48px; margin-bottom: 40px; text-align: center;">Все новости</h1>
+    
+    {% if news %}
+    <div class="grid">
+        {% for item in news %}
+        <div class="card">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.content }}</p>
+            <p class="date">{{ item.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card" style="text-align: center;">
+        <p>Новости пока отсутствуют</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
