@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Админ-панель - GameSite{% endblock %}
+
+{% block content %}
+<section class="admin-panel container">
+    <h1>Админ-панель</h1>
+    
+    <!-- Add News Section -->
+    <div class="section">
+        <h3>Добавить новость</h3>
+        <div class="card">
+            <form method="POST" action="{{ url_for('add_news') }}">
+                <div class="form-group">
+                    <label for="title">Заголовок</label>
+                    <input type="text" id="title" name="title" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="content">Текст новости</label>
+                    <textarea id="content" name="content" class="form-control" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn">Добавить новость</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Existing News -->
+    <div class="section">
+        <h3>Существующие новости</h3>
+        {% if news %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Заголовок</th>
+                    <th>Дата</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in news %}
+                <tr>
+                    <td>{{ item.title }}</td>
+                    <td>{{ item.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+                    <td>
+                        <a href="{{ url_for('delete_news', news_id=item.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Вы уверены, что хотите удалить эту новость?')">Удалить</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>Новостей пока нет</p>
+        {% endif %}
+    </div>
+    
+    <!-- Add Version Section -->
+    <div class="section">
+        <h3>Добавить версию программы</h3>
+        <div class="card">
+            <form method="POST" action="{{ url_for('add_version') }}" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="version_number">Номер версии</label>
+                    <input type="text" id="version_number" name="version_number" class="form-control" placeholder="Например: 1.0.0" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Описание изменений</label>
+                    <textarea id="description" name="description" class="form-control" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="file">Файл для загрузки</label>
+                    <input type="file" id="file" name="file" class="form-control" required>
+                    <small style="color: rgba(255,255,255,0.5); display: block; margin-top: 10px;">
+                        Допустимые форматы: exe, zip, rar, 7z, dmg, pkg, deb, rpm
+                    </small>
+                </div>
+                
+                <button type="submit" class="btn">Загрузить версию</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Existing Versions -->
+    <div class="section">
+        <h3>Существующие версии</h3>
+        {% if versions %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Версия</th>
+                    <th>Описание</th>
+                    <th>Дата</th>
+                    <th>Размер</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for version in versions %}
+                <tr>
+                    <td><span class="version-badge">{{ version.version_number }}</span></td>
+                    <td>{{ version.description[:50] }}{% if version.description|length > 50 %}...{% endif %}</td>
+                    <td>{{ version.release_date.strftime('%d.%m.%Y') }}</td>
+                    <td>{{ version.file_size }}</td>
+                    <td>
+                        <a href="{{ url_for('download_version', version_id=version.id) }}" class="btn btn-secondary btn-sm" style="margin-right: 10px;">Скачать</a>
+                        <a href="{{ url_for('delete_version', version_id=version.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Вы уверены, что хотите удалить эту версию?')">Удалить</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>Версий пока нет</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

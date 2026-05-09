@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Версии - GameSite{% endblock %}
+
+{% block content %}
+<section class="container" style="padding: 60px 20px;">
+    <h1 style="font-size: 48px; margin-bottom: 40px; text-align: center;">Все версии программы</h1>
+    
+    {% if versions %}
+    <div class="grid">
+        {% for version in versions %}
+        <div class="card">
+            <span class="version-badge">Версия {{ version.version_number }}</span>
+            <p>{{ version.description }}</p>
+            <p class="date">Дата выпуска: {{ version.release_date.strftime('%d.%m.%Y') }}</p>
+            <p class="file-size">Размер файла: {{ version.file_size }}</p>
+            <a href="{{ url_for('download_version', version_id=version.id) }}" class="btn" style="margin-top: 15px;">Скачать</a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card" style="text-align: center;">
+        <p>Версии пока отсутствуют</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
